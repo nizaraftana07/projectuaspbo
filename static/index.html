@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alfamart Supply • Glassmorphic Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #FF0033; /* Alfamart Crimson Red */
+  --primary-glow: rgba(255, 0, 51, 0.35);
+  --primary-dark: #D9002B;
+  --accent: #0066FF; /* Electric Blue */
+  --accent-glow: rgba(0, 102, 255, 0.35);
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  
+  /* Glassmorphism Surface Tokens */
+  --bg-deep: #070B19;
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg-hover: rgba(255, 255, 255, 0.11);
+  --glass-header: rgba(10, 16, 36, 0.72);
+  --glass-input: rgba(15, 23, 42, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-strong: rgba(255, 255, 255, 0.28);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  
+  /* Typography Tokens */
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #111B3B 0%, #070B19 52%, #0D0924 100%);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =========================================
+   AMBIENT GLOWING ORBS BACKGROUND
+   ========================================= */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(255, 0, 51, 0.55), transparent 70%);
+  top: -120px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.5), transparent 70%);
+  bottom: -150px;
+  right: -120px;
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.38), transparent 70%);
+  top: 38%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  animation-delay: -12s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(35px, -25px) scale(1.06); }
+  100% { transform: translate(-25px, 30px) scale(0.96); }
+}
+
+/* =========================================
+   STICKY GLASS HEADER
+   ========================================= */
+header {
+  background: var(--glass-header);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--text-main);
+  padding: 14px 28px;
+  font-weight: 800;
+  font-size: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #FF0033 0%, #FF4D6D 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 15px var(--primary-glow), var(--glass-highlight);
+}
+
+.brand-title {
+  background: linear-gradient(90deg, #FFFFFF 0%, #E2E8F0 65%, #FF4D6D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-top: -2px;
+}
+
+/* =========================================
+   GLASS NAVIGATION PILLS
+   ========================================= */
+nav {
+  display: flex;
+  gap: 10px;
+  padding: 14px 28px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 28px;
+}
+
+nav:empty {
+  display: none;
+}
+
+nav button {
+  padding: 10px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--glass-highlight);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav button:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+nav button.on {
+  background: linear-gradient(135deg, #FF0033 0%, #D9002B 100%);
+  color: #fff;
+  border-color: rgba(255, 120, 145, 0.5);
+  box-shadow: 0 6px 20px var(--primary-glow), var(--glass-highlight);
+}
+
+/* =========================================
+   MAIN CONTAINER & GLASS CARDS
+   ========================================= */
+main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-glass), var(--glass-highlight);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grid Responsif untuk Dashboard */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat-tile {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.4px;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 920px) {
+  .dash-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+/* =========================================
+   GLASS INPUTS & SELECTS
+   ========================================= */
+input, select {
+  padding: 11px 14px;
+  margin: 4px 6px 4px 0;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--glass-input);
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+select option {
+  background: #0F172A;
+  color: #F8FAFC;
+}
+
+input:focus, select:focus {
+  border-color: #38BDF8;
+  background: rgba(15, 23, 42, 0.82);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+/* =========================================
+   MODERN GLASS BUTTONS
+   ========================================= */
+.btn {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #0066FF 0%, #0047B3 100%);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: 0 4px 14px var(--accent-glow), var(--glass-highlight);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px var(--accent-glow), var(--glass-highlight);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.del {
+  background: linear-gradient(135deg, #FF0033 0%, #C80028 100%);
+  box-shadow: 0 4px 14px var(--primary-glow), var(--glass-highlight);
+}
+
+.btn.del:hover {
+  box-shadow: 0 6px 20px var(--primary-glow), var(--glass-highlight);
+}
+
+.btn.gray {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  box-shadow: none;
+}
+
+.btn.gray:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* =========================================
+   GLASS TABLES & STATUS BADGES
+   ========================================= */
+.wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+}
+
+th {
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.low td {
+  background: rgba(255, 0, 51, 0.14) !important;
+  color: #FDA4AF;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge-beli {
+  background: rgba(0, 102, 255, 0.22);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.badge-jual {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6EE7B7;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.badge-role {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  text-transform: uppercase;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* =========================================
+   USER PROFILE BADGE & TOAST NOTIFICATION
+   ========================================= */
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+#toast-box {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.toast {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #F8FAFC;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   STRUK MODAL & PRINT STYLES
+   ========================================= */
+#struk {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+#struk:empty {
+  display: none;
+}
+
+.rc {
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 24px;
+  width: 100%;
+  max-width: 350px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12.5px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.rc .btn {
+  box-shadow: none;
+}
+
+.rc .btn.gray {
+  background: #E2E8F0;
+  color: #334155;
+  border: none;
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  body > *:not(#struk) { display: none !important; }
+  #struk {
+    position: static !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  .rc {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .np { display: none !important; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 12px 16px; }
+  nav { padding: 12px 16px; }
+  main { padding: 0 16px 36px; }
+  .card { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient Glowing Background Orbs -->
+<div class="ambient-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Sticky Glass Header -->
+<header>
+  <div class="brand-wrap">
+    <div class="brand-icon">A</div>
+    <div>
+      <span class="brand-title">Alfamart Supply.</span>
+      <span class="brand-sub">Retail Inventory & POS System</span>
+    </div>
+  </div>
+  <span id="who" class="user-badge"></span>
+</header>
+
+<!-- Navigation Pills -->
+<nav id="nav"></nav>
+
+<!-- Main Workspace -->
+<main id="main"></main>
+
+<!-- Receipt Modal -->
+<div id="struk"></div>
+
+<!-- Toast Notification Container -->
+<div id="toast-box"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const rp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const table = (h, r) => `<div class="wrap"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`;
+
+/* Notifikasi Toast modern sebagai pengganti alert() yang kaku */
+function notify(msg, type = "info") {
+  const box = $("toast-box");
+  if (!box) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  const accent = type === "error" ? "#FF0033" : type === "success" ? "#10B981" : "#38BDF8";
+  el.style.borderLeft = `4px solid ${accent}`;
+  el.innerHTML = `<span>${esc(msg)}</span><button onclick="this.parentElement.remove()" style="background:none;border:0;color:#94A3B8;cursor:pointer;font-weight:700;">✕</button>`;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 4500);
+}
+
+/* =========================================================
+   OPTIONAL STANDALONE DEMO FALLBACK (AKTIF JIKA BACKEND 404/OFFLINE)
+   Tidak mengganggu endpoint /api/... asli saat server berjalan.
+   ========================================================= */
+let demoMode = false;
+const MOCK_DB = {
+  users: { admin: "admin", kasir: "kasir", gudang: "gudang" },
+  barang: [
+    { id: 1, kode: "BRG-001", nama: "Susu UHT Full Cream 1L", harga_beli: 15500, harga_jual: 19500, stok: 42, stok_min: 10 },
+    { id: 2, kode: "BRG-002", nama: "Minyak Goreng Pouch 2L", harga_beli: 31000, harga_jual: 36500, stok: 6, stok_min: 12 },
+    { id: 3, kode: "BRG-003", nama: "Kopi Susu Kaleng 240ml", harga_beli: 6200, harga_jual: 8500, stok: 55, stok_min: 15 },
+    { id: 4, kode: "BRG-004", nama: "Mie Instan Goreng Dus", harga_beli: 104000, harga_jual: 118000, stok: 4, stok_min: 5 }
+  ],
+  supplier: [
+    { id: 1, nama: "PT Sumber Makmur Distribusi", telepon: "021-5550192", alamat: "Kawasan Industri Cikarang" },
+    { id: 2, nama: "CV Nusantara Pangan", telepon: "022-7319840", alamat: "Jl. Soekarno Hatta, Bandung" }
+  ],
+  transaksi: [
+    {
+      id: 101, tanggal: "2026-11-26 09:15", jenis: "beli", supplier_id: 1, supplier: "PT Sumber Makmur Distribusi",
+      username: "gudang", total: 310000,
+      items: [{ nama: "Susu UHT Full Cream 1L", qty: 20, harga_satuan: 15500, subtotal: 310000 }]
+    },
+    {
+      id: 102, tanggal: "2026-11-26 11:40", jenis: "jual", supplier_id: null, supplier: null,
+      username: "kasir", total: 92500,
+      items: [
+        { nama: "Minyak Goreng Pouch 2L", qty: 2, harga_satuan: 36500, subtotal: 73000 },
+        { nama: "Susu UHT Full Cream 1L", qty: 1, harga_satuan: 19500, subtotal: 19500 }
+      ]
+    }
+  ]
+};
+
+function mockApi(url, method = "GET", body) {
+  const u = new URL(url, location.origin);
+  const path = u.pathname;
+  const q = (u.searchParams.get("q") || "").toLowerCase();
+
+  if (path === "/api/me") return me ? me : Promise.reject({ status: 401 });
+  if (path === "/api/login" && method === "POST") {
+    const role = MOCK_DB.users[body?.username] || "admin";
+    return { username: body?.username || "admin", role };
+  }
+  if (path === "/api/logout") { me = null; loginView(); return { ok: true }; }
+
+  if (path === "/api/dashboard") {
+    const menipis = MOCK_DB.barang.filter(b => b.stok <= b.stok_min);
+    const harian = [
+      { tgl: "2026-11-26", jenis: "beli", jumlah: MOCK_DB.transaksi.filter(t => t.jenis === "beli").length, total: MOCK_DB.transaksi.filter(t => t.jenis === "beli").reduce((a, b) => a + b.total, 0) },
+      { tgl: "2026-11-26", jenis: "jual", jumlah: MOCK_DB.transaksi.filter(t => t.jenis === "jual").length, total: MOCK_DB.transaksi.filter(t => t.jenis === "jual").reduce((a, b) => a + b.total, 0) }
+    ];
+    const terlaris = [
+      { nama: "Minyak Goreng Pouch 2L", qty: 28 },
+      { nama: "Susu UHT Full Cream 1L", qty: 19 },
+      { nama: "Kopi Susu Kaleng 240ml", qty: 15 }
+    ];
+    return { menipis, harian, terlaris };
+  }
+
+  for (const tbl of ["barang", "supplier"]) {
+    if (path === `/api/${tbl}` && method === "GET") {
+      return MOCK_DB[tbl].filter(r => JSON.stringify(r).toLowerCase().includes(q));
+    }
+    if (path === `/api/${tbl}` && method === "POST") {
+      const id = Math.max(0, ...MOCK_DB[tbl].map(x => x.id)) + 1;
+      const item = { id, ...body };
+      MOCK_DB[tbl].push(item);
+      return item;
+    }
+    const m = path.match(new RegExp(`^/api/${tbl}/(\\d+)$`));
+    if (m) {
+      const id = +m[1];
+      const idx = MOCK_DB[tbl].findIndex(x => x.id === id);
+      if (method === "PUT" && idx > -1) { MOCK_DB[tbl][idx] = { ...MOCK_DB[tbl][idx], ...body }; return MOCK_DB[tbl][idx]; }
+      if (method === "DELETE" && idx > -1) { MOCK_DB[tbl].splice(idx, 1); return { ok: true }; }
+    }
+  }
+
+  if (path === "/api/transaksi" && method === "GET") return MOCK_DB.transaksi;
+  if (path === "/api/transaksi" && method === "POST") {
+    const id = Math.max(100, ...MOCK_DB.transaksi.map(x => x.id)) + 1;
+    const items = body.items.map(i => {
+      const brg = MOCK_DB.barang.find(b => b.id == i.barang_id);
+      if (brg) brg.stok += body.jenis === "beli" ? i.qty : -i.qty;
+      return { nama: i.nama, qty: i.qty, harga_satuan: i.harga, subtotal: i.qty * i.harga };
+    });
+    const sup = MOCK_DB.supplier.find(s => s.id == body.supplier_id);
+    const trx = {
+      id, tanggal: new Date().toISOString().slice(0, 16).replace("T", " "),
+      jenis: body.jenis, supplier_id: body.supplier_id, supplier: sup ? sup.nama : null,
+      username: me?.username || "admin", total: items.reduce((s, x) => s + x.subtotal, 0), items
+    };
+    MOCK_DB.transaksi.unshift(trx);
+    return trx;
+  }
+  const tm = path.match(/^\/api\/transaksi\/(\d+)$/);
+  if (tm) return MOCK_DB.transaksi.find(t => t.id == +tm[1]) || MOCK_DB.transaksi[0];
+  return {};
+}
+
+/* =========================================================
+   CORE API CLIENT (100% KOMPATIBEL DENGAN BACKEND ASLI)
+   ========================================================= */
+async function api(url, method = "GET", body) {
+  if (demoMode) return mockApi(url, method, body);
+  try {
+    const r = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: body && JSON.stringify(body)
+    });
+    const ct = r.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) {
+      throw { networkFallback: true };
+    }
+    const d = await r.json();
+    if (r.status == 401) { me = null; loginView(); throw d; }
+    if (!r.ok) { notify(d.error || "Terjadi kesalahan", "error"); throw d; }
+    return d;
+  } catch (err) {
+    if (err && (err.networkFallback || err instanceof TypeError)) {
+      if (!demoMode) {
+        demoMode = true;
+        notify("Server backend tidak terdeteksi — beralih ke Mode Preview Demo otomatis.", "info");
+      }
+      return mockApi(url, method, body);
+    }
+    throw err;
+  }
+}
+
+/* =========================================================
+   STATE & ROLE CONFIGURATION (UTUH SESUAI ASLI)
+   ========================================================= */
+let me = null, cur = "dash", cart = [], editId = null, rows = [], B = [], S = [];
+const T = { dash: "Dashboard", barang: "Barang", supplier: "Supplier", beli: "Pembelian", jual: "Penjualan", riwayat: "Riwayat" };
+const R = {
+  admin: ["dash", "barang", "supplier", "beli", "jual", "riwayat"],
+  gudang: ["dash", "barang", "supplier", "beli", "riwayat"],
+  kasir: ["dash", "barang", "jual", "riwayat"]
+};
+const can = () => ["admin", "gudang"].includes(me.role);
+const CFG = {
+  barang: [
+    ["kode", "Kode"],
+    ["nama", "Nama"],
+    ["harga_beli", "Harga beli", "number"],
+    ["harga_jual", "Harga jual", "number"],
+    ["stok", "Stok", "number"],
+    ["stok_min", "Stok min", "number"]
+  ],
+  supplier: [
+    ["nama", "Nama"],
+    ["telepon", "Telepon"],
+    ["alamat", "Alamat"]
+  ]
+};
+
+/* =========================================================
+   LOGIN & NAVIGATION SHELL
+   ========================================================= */
+function loginView() {
+  $("who").innerHTML = "";
+  $("nav").innerHTML = "";
+  $("main").innerHTML = `
+  <div class="card" style="max-width:410px; margin:56px auto; text-align:center; padding:34px 28px;">
+    <div style="width:52px; height:52px; margin:0 auto 16px; border-radius:14px; background:linear-gradient(135deg,#FF0033,#0066FF); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#fff; box-shadow:0 8px 24px rgba(255,0,51,0.35);">A</div>
+    <h3 style="font-size:22px; justify-content:center; margin-bottom:6px;">Welcome Back ✨</h3>
+    <p style="color:var(--text-muted); font-size:13.5px; margin:0 0 24px;">Masuk untuk mengelola sistem supply & inventaris.</p>
+    <div style="text-align:left;">
+      <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">Username</label>
+      <input id="u" placeholder="Masukkan username..." style="width:100%; margin:0 0 14px 0;" onkeydown="if(event.key==='Enter')login()">
+      <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">Password</label>
+      <input id="p" type="password" placeholder="Masukkan password..." style="width:100%; margin:0 0 22px 0;" onkeydown="if(event.key==='Enter')login()">
+    </div>
+    <button class="btn" style="width:100%; padding:13px; font-size:14.5px;" onclick="login()">Masuk ke Dashboard</button>
+    <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--glass-border); font-size:12px; color:var(--text-muted);">
+      Demo akun: <span style="color:var(--text-secondary);">admin/admin123</span> • <span style="color:var(--text-secondary);">kasir/kasir123</span> • <span style="color:var(--text-secondary);">gudang/gudang123</span>
+    </div>
+  </div>`;
+}
+
+async function login() {
+  me = await api("/api/login", "POST", { username: $("u").value, password: $("p").value });
+  cur = "dash";
+  show();
+}
+
+async function logout() {
+  await api("/api/logout", "POST");
+  if (!demoMode) { me = null; loginView(); }
+}
+
+function show() {
+  $("who").innerHTML = `
+    <span>${esc(me.username)}</span>
+    <span class="badge-role">${esc(me.role)}</span>
+    <button class="btn gray" style="padding:7px 13px; font-size:12px;" onclick="logout()">Keluar</button>
+  `;
+  $("nav").innerHTML = R[me.role].map(k =>
+    `<button class="${k == cur ? "on" : ""}" onclick="cur='${k}';cart=[];editId=null;show()">${T[k]}</button>`
+  ).join("");
+  ({
+    dash,
+    barang: () => crud("barang"),
+    supplier: () => crud("supplier"),
+    beli: trxView,
+    jual: trxView,
+    riwayat
+  })[cur]();
+}
+
+/* ---- CRUD barang & supplier: tambah, edit, hapus, cari ---- */
+function crud(t) {
+  const w = can();
+  $("main").innerHTML = `${w ? `
+    <div class="card">
+      <h3 id="ft">Tambah ${t === "barang" ? "Barang" : "Supplier"}</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        ${CFG[t].map(f => `<input id="f_${f[0]}" type="${f[2] || "text"}" placeholder="${f[1]}" style="flex:1; min-width:180px; margin:0;">`).join("")}
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" onclick="save('${t}')">Simpan Data</button>
+        <button class="btn gray" onclick="editId=null;crud('${t}')">Batal</button>
+      </div>
+    </div>` : ""}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <h3 style="margin:0;">Daftar ${t === "barang" ? "Barang" : "Supplier"}</h3>
+        <input id="q" placeholder="🔍 Cari data ${t}..." oninput="list('${t}')" style="width:100%; max-width:300px; margin:0;">
+      </div>
+      <div id="tbl"></div>
+    </div>`;
+  list(t);
+}
+
+async function list(t) {
+  rows = await api(`/api/${t}?q=${encodeURIComponent($("q").value)}`);
+  const F = CFG[t], w = can();
+  $("tbl").innerHTML = table(
+    F.map(f => f[1]).concat(w ? ["Aksi"] : []),
+    rows.map(r => `
+      <tr class="${t == "barang" && r.stok <= r.stok_min ? "low" : ""}">
+        ${F.map(f => `<td>${f[0].startsWith("harga") ? rp(r[f[0]]) : esc(r[f[0]])}</td>`).join("")}
+        ${w ? `<td style="white-space:nowrap;">
+          <button class="btn" style="padding:6px 11px; font-size:12px; margin-right:4px;" onclick="edit('${t}',${r.id})">Edit</button>
+          <button class="btn del" style="padding:6px 11px; font-size:12px;" onclick="del('${t}',${r.id})">Hapus</button>
+        </td>` : ""}
+      </tr>`).join("")
+  );
+}
+
+function edit(t, id) {
+  const r = rows.find(x => x.id == id);
+  editId = id;
+  CFG[t].forEach(f => $("f_" + f[0]).value = r[f[0]] ?? "");
+  $("ft").textContent = "Edit Data " + (t === "barang" ? "Barang" : "Supplier");
+  scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function save(t) {
+  const d = {};
+  CFG[t].forEach(f => {
+    const v = $("f_" + f[0]).value;
+    d[f[0]] = f[2] == "number" ? +v : v;
+  });
+  await api(editId ? `/api/${t}/${editId}` : `/api/${t}`, editId ? "PUT" : "POST", d);
+  notify("Data berhasil disimpan.", "success");
+  editId = null;
+  crud(t);
+}
+
+async function del(t, id) {
+  // Dialog konfirmasi inline glassmorphic (pengganti confirm() bawaan)
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(5,8,20,0.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:150;padding:16px;";
+  overlay.innerHTML = `
+    <div class="card" style="max-width:360px;width:100%;margin:0;text-align:center;">
+      <h3 style="justify-content:center;margin-bottom:8px;">Konfirmasi Hapus</h3>
+      <p style="color:var(--text-secondary);font-size:13.5px;margin-bottom:20px;">Apakah Anda yakin ingin menghapus data ini secara permanen?</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button id="cfm-yes" class="btn del" style="flex:1;">Ya, Hapus</button>
+        <button id="cfm-no" class="btn gray" style="flex:1;">Batal</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector("#cfm-no").onclick = () => overlay.remove();
+  overlay.querySelector("#cfm-yes").onclick = async () => {
+    overlay.remove();
+    await api(`/api/${t}/${id}`, "DELETE");
+    notify("Data telah dihapus.", "info");
+    list(t);
+  };
+}
+
+/* ---- Pembelian / Penjualan dengan keranjang ---- */
+async function trxView() {
+  [B, S] = await Promise.all([api("/api/barang"), cur == "beli" ? api("/api/supplier") : []]);
+  $("main").innerHTML = `
+    <div class="card">
+      <h3>${cur == "beli" ? "📦 Pembelian dari Supplier (Stok Bertambah)" : "🛒 Penjualan Kasir (Stok Berkurang)"}</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        ${cur == "beli" ? `<select id="sp" style="flex:1; min-width:200px; margin:0;">${S.map(x => `<option value="${x.id}">${esc(x.nama)}</option>`).join("")}</select>` : ""}
+        <select id="b" style="flex:2; min-width:220px; margin:0;">${B.map(x => `<option value="${x.id}">${esc(x.nama)} (stok: ${x.stok})</option>`).join("")}</select>
+        <input id="qty" type="number" min="1" value="1" style="width:90px; margin:0;">
+        <button class="btn" onclick="addCart()">+ Tambah Item</button>
+      </div>
+    </div>
+    <div class="card" id="cart"></div>`;
+  cartView();
+}
+
+function addCart() {
+  const b = B.find(x => x.id == $("b").value), q = +$("qty").value;
+  if (!b || q < 1) return;
+  const h = cur == "beli" ? b.harga_beli : b.harga_jual, c = cart.find(x => x.barang_id == b.id);
+  c ? c.qty += q : cart.push({ barang_id: b.id, nama: b.nama, qty: q, harga: h });
+  cartView();
+}
+
+function cartView() {
+  const t = cart.reduce((s, x) => s + x.qty * x.harga, 0);
+  $("cart").innerHTML = `<h3>Keranjang Transaksi</h3>` + (cart.length
+    ? table(
+        ["Barang", "Qty", "Harga Satuan", "Subtotal", "Aksi"],
+        cart.map((x, i) => `
+          <tr>
+            <td>${esc(x.nama)}</td>
+            <td>${x.qty}</td>
+            <td>${rp(x.harga)}</td>
+            <td><b>${rp(x.qty * x.harga)}</b></td>
+            <td><button class="btn del" style="padding:5px 10px; font-size:11.5px;" onclick="cart.splice(${i},1);cartView()">Hapus</button></td>
+          </tr>`).join("")
+      ) + `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid var(--glass-border);">
+        <div>
+          <span style="font-size:12px; color:var(--text-muted); display:block;">Total Pembayaran</span>
+          <b style="font-size:20px; color:#fff;">${rp(t)}</b>
+        </div>
+        <button class="btn" style="padding:12px 22px;" onclick="proses()">Proses Transaksi 🚀</button>
+      </div>`
+    : "<p style='color:var(--text-muted); font-size:13.5px; margin:0;'>Keranjang masih kosong. Silakan pilih barang di atas.</p>");
+}
+
+async function proses() {
+  const r = await api("/api/transaksi", "POST", {
+    jenis: cur,
+    supplier_id: cur == "beli" ? +$("sp").value : null,
+    items: cart
+  });
+  cart = [];
+  notify("Transaksi berhasil diproses!", "success");
+  struk(r.id);
+  trxView();
+}
+
+/* ---- Struk ---- */
+async function struk(id) {
+  const t = await api("/api/transaksi/" + id);
+  $("struk").innerHTML = `
+    <div class="rc">
+      <center>
+        <b style="font-size:15px; letter-spacing:0.5px;">ALFAMART SUPPLY</b><br>
+        <span style="color:#475569">${esc(t.tanggal)}</span><br>
+        No. #${t.id} • ${t.jenis == "beli" ? "PEMBELIAN" : "PENJUALAN"}
+      </center>
+      <hr style="border: dashed 1px #CBD5E1; margin: 12px 0;">
+      ${t.items.map(i => `${esc(i.nama)}<br>&nbsp;${i.qty} x ${rp(i.harga_satuan)} = ${rp(i.subtotal)}<br>`).join("")}
+      <hr style="border: dashed 1px #CBD5E1; margin: 12px 0;">
+      <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+        <b>TOTAL</b>
+        <b>${rp(t.total)}</b>
+      </div>
+      <div style="margin-top:8px; color:#334155;">
+        ${t.supplier ? "Supplier: " + esc(t.supplier) + "<br>" : ""}
+        Petugas: ${esc(t.username)}
+      </div>
+      <div class="np" style="margin-top:18px; display:flex; gap:8px;">
+        <button class="btn" style="flex:1;" onclick="print()">🖨️ Cetak</button>
+        <button class="btn gray" style="flex:1;" onclick="$('struk').innerHTML=''">Tutup</button>
+      </div>
+    </div>`;
+}
+
+/* ---- Riwayat & Dashboard ---- */
+async function riwayat() {
+  const d = await api("/api/transaksi");
+  $("main").innerHTML = `
+    <div class="card">
+      <h3>🧾 Riwayat Transaksi</h3>
+      ${table(
+        ["#", "Tanggal", "Jenis", "Supplier", "Petugas", "Total", "Aksi"],
+        d.map(t => `
+          <tr>
+            <td><b>#${t.id}</b></td>
+            <td>${esc(t.tanggal)}</td>
+            <td><span class="badge ${t.jenis == "beli" ? "badge-beli" : "badge-jual"}">${t.jenis == "beli" ? "Beli" : "Jual"}</span></td>
+            <td>${esc(t.supplier || "-")}</td>
+            <td>${esc(t.username)}</td>
+            <td><b>${rp(t.total)}</b></td>
+            <td><button class="btn" style="padding:6px 11px; font-size:12px;" onclick="struk(${t.id})">Struk</button></td>
+          </tr>`).join("")
+      )}
+    </div>`;
+}
+
+async function dash() {
+  const d = await api("/api/dashboard");
+  const totalJual = d.harian.filter(h => h.jenis === "jual").reduce((s, h) => s + Number(h.total || 0), 0);
+  const totalBeli = d.harian.filter(h => h.jenis === "beli").reduce((s, h) => s + Number(h.total || 0), 0);
+
+  $("main").innerHTML = `
+    <div class="dash-stats">
+      <div class="stat-tile">
+        <span class="stat-label">⚠️ Peringatan Stok</span>
+        <span class="stat-val" style="color:${d.menipis.length ? "#FDA4AF" : "#6EE7B7"};">${d.menipis.length} Item</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">📈 Omzet Penjualan</span>
+        <span class="stat-val">${rp(totalJual)}</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">📦 Belanja Supplier</span>
+        <span class="stat-val">${rp(totalBeli)}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚠️ Stok Menipis</h3>
+      ${d.menipis.length
+        ? table(["Barang", "Stok Saat Ini", "Batas Minimum"], d.menipis.map(b => `<tr class="low"><td>${esc(b.nama)}</td><td>${b.stok}</td><td>${b.stok_min}</td></tr>`).join(""))
+        : "<p style='color:var(--text-secondary); font-size:13.5px; margin:0;'>Aman! Semua stok barang berada di atas batas minimum. 🔥</p>"}
+    </div>
+
+    <div class="dash-grid">
+      <div class="card" style="margin-bottom:0;">
+        <h3>📊 Laporan Harian</h3>
+        ${table(
+          ["Tanggal", "Jenis", "Transaksi", "Total"],
+          d.harian.map(h => `
+            <tr>
+              <td>${esc(h.tgl)}</td>
+              <td><span class="badge ${h.jenis == "beli" ? "badge-beli" : "badge-jual"}">${h.jenis == "beli" ? "Pembelian" : "Penjualan"}</span></td>
+              <td>${h.jumlah}x</td>
+              <td><b>${rp(h.total)}</b></td>
+            </tr>`).join("")
+        )}
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h3>🔥 Barang Terlaris</h3>
+        ${table(
+          ["Barang", "Terjual"],
+          d.terlaris.map(b => `<tr><td>${esc(b.nama)}</td><td><b>${b.qty} pcs</b></td></tr>`).join("")
+        )}
+      </div>
+    </div>`;
+}
+
+fetch("/api/me")
+  .then(r => r.ok ? r.json() : null)
+  .then(u => { me = u; u ? show() : loginView(); })
+  .catch(() => { me = null; loginView(); });
+</script>
+</body>
+</html>
